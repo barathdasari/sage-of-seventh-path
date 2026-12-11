@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { posts } from "../../data/posts.js";
+export function getStaticPaths() { return posts.map(post => ({ params: { slug: post.slug }, props: { post } })); }
+const { post } = Astro.props;
+---
+<BaseLayout title={post.title} description={post.excerpt}>
+  <article class="article">
+    <a class="back" href={post.category === "Stories" ? "/stories/" : "/reflections/"}>← Back to {post.category.toLowerCase()}</a>
+    <p class="eyebrow">{post.category} <span>·</span> {post.date}</p>
+    <h1>{post.title}</h1>
+    <div class="rule"><span>✳</span></div>
+    <div class="prose" set:html={post.content}></div>
+    <div class="endmark">✳</div>
+    <a class="back bottom" href="/">Return home ↗</a>
+  </article>
+</BaseLayout>
+<style>
+.article{max-width:780px;margin:3.5rem auto 5rem;padding:0 1.5rem}.back{font:600 .78rem "DM Sans",sans-serif;color:#3978B8}.eyebrow{font:700 .72rem "DM Sans",sans-serif;letter-spacing:.1em;color:#C83B46;text-transform:uppercase;margin:2rem 0 .5rem}.eyebrow span{color:#A9D0EE}.article h1{font-size:clamp(2.8rem,6vw,4.5rem);margin:0 0 1.2rem}.rule{height:1px;background:#dce6ef;position:relative;margin:2rem 0}.rule span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#F5F7FA;padding:0 .8rem;color:#C83B46}.prose{font-size:1.5rem;line-height:1.75}.prose h2{font-size:2rem;margin-top:2.2rem}.prose p{margin:0 0 1.25rem}.prose ul{padding-left:1.5rem}.prose li{padding-left:.3rem;margin:.35rem 0}.prose blockquote{margin:2rem 0}.prose .closing-thought{margin-top:2rem;color:#173B70}.endmark{text-align:center;color:#C83B46;margin:3rem}.bottom{display:inline-block}
+</style>
