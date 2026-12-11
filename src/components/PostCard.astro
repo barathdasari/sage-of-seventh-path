@@ -1,0 +1,12 @@
+---
+const { post } = Astro.props;
+---
+<article class="post-card">
+  <div class="card-top"><span>{post.category}</span><time>{post.date}</time></div>
+  <h2><a href={`/posts/${post.slug}/`}>{post.title}</a></h2>
+  <p>{post.excerpt}</p>
+  <a class="read-link" href={`/posts/${post.slug}/`}>Read the piece <span aria-hidden="true">↗</span></a>
+</article>
+<style>
+.post-card{padding:1.4rem 1.5rem 1.5rem;background:#fff;border:1px solid #dce6ef;border-radius:18px;box-shadow:0 8px 28px rgba(23,59,112,.045);transition:transform .2s,box-shadow .2s}.post-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(23,59,112,.09)}.card-top{display:flex;justify-content:space-between;gap:1rem;align-items:center;font:600 .72rem "DM Sans",sans-serif;color:#64809c;text-transform:uppercase;letter-spacing:.06em}.card-top span{color:#C83B46}.post-card h2{font-size:2rem;margin:1rem 0 .5rem}.post-card h2 a{color:#173B70}.post-card p{font-size:1.25rem;color:#4c6177;margin-bottom:1rem}.read-link{font:700 .8rem "DM Sans",sans-serif;color:#3978B8}
+</style>
