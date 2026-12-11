@@ -1,0 +1,40 @@
+---
+const { title = "Sage of Seventh Path", description = "Stories, reflections, life lessons, and timeless wisdom." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173B70" />
+    <meta name="description" content={description} />
+    <title>{title} · Sage of Seventh Path</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cedarville+Cursive&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Sage of Seventh Path home"><span class="brand-mark">✳</span><span>Sage of Seventh Path</span></a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a><a href="/stories/">Stories</a><a href="/reflections/">Reflections</a><a href="/about/">About</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <span class="footer-flourish">✳</span>
+      <p>Every path has a story. Every story leaves a little wisdom.</p>
+      <small>© {new Date().getFullYear()} Sage of Seventh Path</small>
+    </footer>
+  </body>
+</html>
+<style is:global>
+:root{--navy:#173B70;--blue:#3978B8;--sky:#A9D0EE;--red:#C83B46;--paper:#F5F7FA;--white:#fff;--ink:#24364b;--line:#dce6ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Caveat",cursive;font-size:clamp(1.25rem,2vw,1.55rem);font-weight:700;line-height:1.65}
+a{color:var(--blue);text-decoration:none}a:hover{color:var(--red)}.site-header{max-width:1160px;margin:auto;padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-bottom:1px solid var(--line)}
+.brand{font-family:"Cedarville Cursive",cursive;color:var(--navy);font-size:clamp(1.8rem,3vw,2.5rem);display:flex;align-items:center;gap:.55rem;line-height:1.2}.brand-mark{font-family:"DM Sans",sans-serif;color:var(--red);font-size:1.25rem}
+nav{display:flex;gap:1.5rem;flex-wrap:wrap}nav a{font-family:"DM Sans",sans-serif;font-size:.86rem;font-weight:600;color:var(--navy)}
+main{min-height:65vh}.site-footer{text-align:center;padding:3rem 1.5rem 2rem;color:var(--blue);border-top:1px solid var(--line);margin-top:4rem}.site-footer p{margin:.2rem 0 0}.site-footer small{font:500 .75rem "DM Sans",sans-serif;color:#60758b}.footer-flourish{color:var(--red);font-size:1.5rem}
+h1,h2,h3,p,li,blockquote{font-family:"Caveat",cursive;font-weight:700}h1,h2,h3{color:var(--navy);line-height:1.13}h1{font-size:clamp(2.8rem,6vw,5rem)}h2{font-size:clamp(2rem,4vw,2.7rem);margin-top:2.3rem}p{margin:0 0 1.2rem}strong{color:var(--navy)}.lead{font-size:1.55em;line-height:1.35;color:var(--navy)}blockquote{margin:2rem 0;padding:1.2rem 1.5rem;border-left:4px solid var(--red);background:#fff;border-radius:0 14px 14px 0;color:var(--navy);font-size:1.25em}
+@media(max-width:680px){.site-header{padding:1rem 1.2rem;align-items:flex-start;flex-direction:column;gap:.8rem}nav{gap:1rem}.site-footer{margin-top:2.5rem}}
+</style>
