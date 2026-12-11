@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import { posts } from "../data/posts.js";
+const items = posts.filter(post => post.category === "Reflections");
+---
+<BaseLayout title="Reflections" description="Short reflections on the moments, choices, relationships, and questions that shape our lives.">
+  <section class="intro"><p class="eyebrow">THOUGHTS TO CARRY WITH YOU</p><h1>Reflections</h1><p>Short reflections on the moments, choices, relationships, and questions that shape our lives. A space to pause, consider another perspective, and carry a thought with you.</p></section>
+  <section class="grid wrap">{items.map(post => <PostCard post={post} />)}</section>
+</BaseLayout>
+<style>
+.intro{max-width:850px;margin:auto;text-align:center;padding:4rem 1.5rem 1rem}.intro h1{margin:.2rem}.intro>p:last-child{font-size:1.5rem;color:#3978B8}.grid{max-width:1100px;margin:auto;padding:2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}@media(max-width:680px){.grid{grid-template-columns:1fr;padding:1.2rem}}
+</style>
